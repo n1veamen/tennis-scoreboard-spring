@@ -1,7 +1,8 @@
 package org.example.service;
 
 import lombok.RequiredArgsConstructor;
-import org.example.dto.CreateMatchDTO;
+import org.example.dto.CreateMatchRequest;
+import org.example.dto.MatchResponse;
 import org.example.dto.MatchesPageResponse;
 import org.example.dto.ResponseMatchDTO;
 import org.example.entity.Match;
@@ -20,7 +21,7 @@ public class MatchService {
     public final MatchRepository matchRepository;
     public final MatchMapper matchMapper;
 
-    public void createMatch(CreateMatchDTO matchDTO) {
+    public void createMatch(CreateMatchRequest matchDTO) {
         matchRepository.save(matchMapper.toEntity(matchDTO));
     }
 
@@ -28,7 +29,7 @@ public class MatchService {
 
         Page<Match> matchPage = matchRepository.findMatchesByPlayersName(playerName, null);
 
-        List<ResponseMatchDTO> matchList = matchPage.getContent().stream()
+        List<MatchResponse> matchList = matchPage.getContent().stream()
                 .map(matchMapper::toDTO)
                 .collect(Collectors.toList());
 

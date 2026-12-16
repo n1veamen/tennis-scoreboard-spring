@@ -7,4 +7,5 @@ public record PlayerScoreResponse(
         int sets,
         Integer tieBreakPoints
 ) {
+
 }

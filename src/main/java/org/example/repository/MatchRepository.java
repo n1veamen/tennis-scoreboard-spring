@@ -14,4 +14,5 @@ public interface MatchRepository extends JpaRepository<Match, Integer> {
             "WHERE LOWER(m.player1.name) LIKE LOWER(CONCAT('%', :playerName, '%')) " +
             "OR LOWER(m.player2.name) LIKE LOWER(CONCAT('%', :playerName, '%'))")
     Page<Match> findMatchesByPlayersName(@Param("playerName") String playerName, Pageable pageable);
+
 }
