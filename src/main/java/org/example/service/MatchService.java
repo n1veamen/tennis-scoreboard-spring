@@ -28,17 +28,16 @@ public class MatchService {
     public MatchesPageResponse getMatchesByPlayerName(String playerName) {
 
         Page<Match> matchPage = matchRepository.findMatchesByPlayersName(playerName, null);
-
         List<MatchResponse> matchList = matchPage.getContent().stream()
                 .map(matchMapper::toDTO)
                 .collect(Collectors.toList());
-
         var response = new MatchesPageResponse(
                 matchList,
                 matchPage.getNumber(),
                 matchPage.getTotalPages()
         );
-
         return response;
     }
+
+
 }

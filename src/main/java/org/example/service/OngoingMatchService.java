@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.example.dto.AddPointRequest;
 import org.example.dto.CreateMatchRequest;
 import org.example.dto.MatchResponse;
+import org.example.entity.Player;
 import org.example.mapper.MatchMapper;
 import org.example.model.OngoingMatch;
 import org.example.model.PlayerScore;
@@ -28,11 +29,11 @@ public class OngoingMatchService {
     }
 
     public MatchResponse addPoint(AddPointRequest request, UUID uuid) {
-        OngoingMatch currentMatch = getMatchByUUID(uuid);
-        PlayerScore playerScore = currentMatch.getPlayerScoreByName(request.name());
-        playerScore.setPoints(playerScore.getPoints() + 1);
-
-        return matchMapper.toDTO(currentMatch);
+        OngoingMatch ongoingMatch = getMatchByUUID(uuid);
+        ongoingMatch.getPlayerScoreByName(
+                request.name()
+                ).addPoint();
+        return matchMapper.toDTO(ongoingMatch);
     }
 
     public OngoingMatch getMatchByUUID(UUID uuid) {
@@ -41,6 +42,18 @@ public class OngoingMatchService {
         //будущий ексепшн
         //пока его нет:
         return ongoingMatch;
+    }
+
+    public void addGame(PlayerScore playerScore) {
+        playerScore.addGame();
+    }
+
+    public void addSet(PlayerScore playerScore) {
+        playerScore.addSet();
+    }
+
+    public void addTieBreakPoint(PlayerScore playerScore) {
+        playerScore.addTieBreakPoint();
     }
 
 }
