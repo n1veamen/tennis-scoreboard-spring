@@ -2,7 +2,6 @@ package org.example.mapper;
 
 import org.example.dto.CreateMatchRequest;
 import org.example.dto.MatchResponse;
-import org.example.dto.ResponseMatchDTO;
 import org.example.entity.Match;
 import org.example.model.OngoingMatch;
 import org.mapstruct.Mapper;
@@ -10,7 +9,7 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public interface MatchMapper {
 
-    Match toEntity(CreateMatchRequest matchDTO);
+    Match toEntity(CreateMatchRequest createMatchRequest);
 
     MatchResponse toDTO(Match match);
 

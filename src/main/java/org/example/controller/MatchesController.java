@@ -5,23 +5,26 @@ import org.example.dto.AddPointRequest;
 import org.example.dto.CreateMatchRequest;
 import org.example.dto.MatchResponse;
 import org.example.dto.MatchesPageResponse;
-import org.hibernate.query.Page;
+import org.example.service.MatchService;
+import org.example.service.OngoingMatchService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.UUID;
 
 @RestController
 @RequestMapping("/matches")
 @RequiredArgsConstructor
 public class MatchesController {
+    private final MatchService matchService;
+    private final OngoingMatchService ongoingMatchService;
 
     @PostMapping
-    public ResponseEntity<Void> createMatch(@RequestBody CreateMatchRequest request) {
-        //matchServise.createMatch(request)
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+    public ResponseEntity<MatchResponse> createMatch(@RequestBody CreateMatchRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(
+                matchService.createMatch(request)
+        );
     }
 
     @PostMapping("/{uuid}/point")
@@ -29,21 +32,25 @@ public class MatchesController {
             @RequestBody AddPointRequest request,
             @PathVariable UUID uuid
     ) {
-        //matchServise.addPoint(request, uuid)
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+        return ResponseEntity.status(HttpStatus.OK).body(
+                ongoingMatchService.addPoint(request, uuid)
+        );
     }
 
     @GetMapping("{uuid}")
     public ResponseEntity<MatchResponse> getMatch(@PathVariable UUID uuid) {
-        //matchService.getMatch(uuid)
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+        return ResponseEntity.status(HttpStatus.OK).body(
+                ongoingMatchService.getMatchByUUID(uuid)
+        );
     }
 
     @GetMapping
-    public ResponseEntity<List<MatchesPageResponse>> getMatches(
-            @RequestParam int page,
-            @RequestParam String player_name
+    public ResponseEntity<MatchesPageResponse> getMatches(
+            @RequestParam(defaultValue = "0", name = "page") int page,
+            @RequestParam(required = false, name = "player_name") String playerName
     ) {
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+        return ResponseEntity.status(HttpStatus.OK).body(
+                matchService.getAll(page, playerName)
+        );
     }
 }

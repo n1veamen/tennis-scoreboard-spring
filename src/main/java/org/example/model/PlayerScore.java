@@ -2,18 +2,10 @@ package org.example.model;
 
 import lombok.Getter;
 import lombok.Setter;
-import org.aspectj.apache.bcel.generic.RET;
-import org.example.entity.Player;
 
 @Getter
 @Setter
 public class PlayerScore {
-
-    private String name;
-    private int points;
-    private int games;
-    private int sets;
-    private int tieBreakPoints;
 
     private static final int POINTS_TO_WIN_GAME = 4;
     private static final int GAMES_TO_WIN_SET = 6;
@@ -21,6 +13,11 @@ public class PlayerScore {
     private static final int TIE_BREAK_POINTS_TO_WIN = 7;
     private static final int MIN_LEAD = 2;
     private static final int SETS_TO_WIN_MATCH = 2;
+    private String name;
+    private int points;
+    private int games;
+    private int sets;
+    private int tieBreakPoints;
 
 
     public PlayerScore(String name) {
@@ -28,6 +25,11 @@ public class PlayerScore {
     }
 
     public void addPoint(PlayerScore opponentScore) {
+        if (isTieBreak(games, opponentScore.games, TIE_BREAK_START_GAMES)) {
+            addTieBreakPoint(opponentScore);
+            return;
+        }
+
         points++;
 
         if (hasWon(points, opponentScore.points, POINTS_TO_WIN_GAME)) {
@@ -53,12 +55,29 @@ public class PlayerScore {
 
     public void addTieBreakPoint(PlayerScore opponentScore) {
         tieBreakPoints++;
+
+        if (hasWon(tieBreakPoints,
+                opponentScore.tieBreakPoints, TIE_BREAK_POINTS_TO_WIN)) {
+            resetGames();
+            resetTieBreakPoints();
+            opponentScore.resetGames();
+            opponentScore.resetTieBreakPoints();
+            addSet(opponentScore);
+        }
     }
 
     public boolean hasWon(int mineScore, int opponentScore, int needed) {
-        if (mineScore >= needed
-                && mineScore - opponentScore >= MIN_LEAD) return true;
-        return false;
+        return mineScore >= needed
+                && mineScore - opponentScore >= MIN_LEAD;
+    }
+
+    private boolean isTieBreak(int mineGames, int opponentGames, int needed) {
+        return mineGames == needed
+                && mineGames == opponentGames;
+    }
+
+    public boolean hasWonMatch() {
+        return sets == SETS_TO_WIN_MATCH;
     }
 
     private void resetPoints() {
@@ -69,5 +88,7 @@ public class PlayerScore {
         games = 0;
     }
 
-
+    private void resetTieBreakPoints() {
+        tieBreakPoints = 0;
+    }
 }

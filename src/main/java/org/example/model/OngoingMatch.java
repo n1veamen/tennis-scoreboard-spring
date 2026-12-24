@@ -10,7 +10,6 @@ public class OngoingMatch {
     private PlayerScore firstPlayerScore;
     private PlayerScore secondPlayerScore;
     private String winnerName;
-    private boolean tieBreak;
 
     public OngoingMatch(PlayerScore firstPlayerScore, PlayerScore secondPlayerScore) {
         this.firstPlayerScore = firstPlayerScore;
@@ -28,9 +27,21 @@ public class OngoingMatch {
         return firstPlayerScore;
     }
 
-    public void addPoint(String name) {
-        PlayerScore playerScore = getPlayerScoreByName(name);
-        playerScore.addPoint(getOpponentScore(playerScore));
+    public void addPoint(String playerName) {
+        if (isMatchFinished()) return;
+
+        PlayerScore playerScore = getPlayerScoreByName(playerName);
+        playerScore.addPoint(
+                getOpponentScore(playerScore)
+        );
+
+        if (playerScore.hasWonMatch()) {
+            setWinnerName(playerScore.getName());
+        }
+    }
+
+    private boolean isMatchFinished() {
+        return winnerName != null;
     }
 
 }
