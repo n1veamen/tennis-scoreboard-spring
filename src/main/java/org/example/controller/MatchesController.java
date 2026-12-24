@@ -1,10 +1,7 @@
 package org.example.controller;
 
 import lombok.RequiredArgsConstructor;
-import org.example.dto.AddPointRequest;
-import org.example.dto.CreateMatchRequest;
-import org.example.dto.MatchResponse;
-import org.example.dto.MatchesPageResponse;
+import org.example.dto.*;
 import org.example.service.MatchService;
 import org.example.service.OngoingMatchService;
 import org.springframework.http.HttpStatus;
@@ -21,9 +18,9 @@ public class MatchesController {
     private final OngoingMatchService ongoingMatchService;
 
     @PostMapping
-    public ResponseEntity<MatchResponse> createMatch(@RequestBody CreateMatchRequest request) {
+    public ResponseEntity<CreateMatchResponse> createMatch(@RequestBody CreateMatchRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(
-                matchService.createMatch(request)
+                ongoingMatchService.createMatch(request)
         );
     }
 

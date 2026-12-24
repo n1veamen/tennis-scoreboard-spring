@@ -1,7 +1,6 @@
 package org.example.service;
 
 import lombok.RequiredArgsConstructor;
-import org.example.dto.CreateMatchRequest;
 import org.example.dto.MatchResponse;
 import org.example.dto.MatchesPageResponse;
 import org.example.entity.Match;
@@ -9,7 +8,6 @@ import org.example.mapper.MatchMapper;
 import org.example.repository.MatchRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -20,15 +18,6 @@ public class MatchService {
     private static final int PAGE_SIZE = 10;
     private final MatchRepository matchRepository;
     private final MatchMapper matchMapper;
-
-
-    public MatchResponse createMatch(CreateMatchRequest matchDTO) {
-        Match match = new Match();
-
-        return matchMapper.toDTO(
-                matchRepository.save(match)
-        );
-    }
 
     public MatchesPageResponse getAll(int page, String playerName) {
 

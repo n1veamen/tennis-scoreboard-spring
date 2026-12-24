@@ -1,5 +1,6 @@
 package org.example.model;
 
+import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -7,24 +8,27 @@ import lombok.Setter;
 @Setter
 public class OngoingMatch {
 
-    private PlayerScore firstPlayerScore;
-    private PlayerScore secondPlayerScore;
+    private PlayerScore firstPlayer;
+    private PlayerScore secondPlayer;
     private String winnerName;
 
-    public OngoingMatch(PlayerScore firstPlayerScore, PlayerScore secondPlayerScore) {
-        this.firstPlayerScore = firstPlayerScore;
-        this.secondPlayerScore = secondPlayerScore;
+    public OngoingMatch(
+            @NotBlank PlayerScore firstPlayer,
+            @NotBlank PlayerScore secondPlayer)
+    {
+        this.firstPlayer = firstPlayer;
+        this.secondPlayer = secondPlayer;
     }
 
     public PlayerScore getPlayerScoreByName(String name) {
-        if (firstPlayerScore.getName().equals(name)) return firstPlayerScore;
-        if (secondPlayerScore.getName().equals(name)) return secondPlayerScore;
+        if (firstPlayer.getName().equals(name)) return firstPlayer;
+        if (secondPlayer.getName().equals(name)) return secondPlayer;
         throw new IllegalArgumentException("нет игрока с таким именем: " + name);
     }
 
     public PlayerScore getOpponentScore(PlayerScore playerScore) {
-        if (playerScore == firstPlayerScore) return secondPlayerScore;
-        return firstPlayerScore;
+        if (playerScore == firstPlayer) return secondPlayer;
+        return firstPlayer;
     }
 
     public void addPoint(String playerName) {

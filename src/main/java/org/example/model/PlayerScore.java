@@ -2,6 +2,7 @@ package org.example.model;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.example.entity.Player;
 
 @Getter
 @Setter
@@ -13,6 +14,7 @@ public class PlayerScore {
     private static final int TIE_BREAK_POINTS_TO_WIN = 7;
     private static final int MIN_LEAD = 2;
     private static final int SETS_TO_WIN_MATCH = 2;
+    private static final int DEUCE_POINTS = 3;
     private String name;
     private int points;
     private int games;
@@ -71,9 +73,14 @@ public class PlayerScore {
                 && mineScore - opponentScore >= MIN_LEAD;
     }
 
-    private boolean isTieBreak(int mineGames, int opponentGames, int needed) {
+    public boolean isTieBreak(int mineGames, int opponentGames, int needed) {
         return mineGames == needed
                 && mineGames == opponentGames;
+    }
+
+    public boolean hasAdvantage(PlayerScore opponentScore) {
+        return points >= DEUCE_POINTS
+                && points - opponentScore.points == 1;
     }
 
     public boolean hasWonMatch() {
